@@ -1,0 +1,128 @@
+:root {
+  color-scheme: light dark;
+  --fondo: #f3f6fa;
+  --panel: #ffffff;
+  --texto: #1b2a41;
+  --suave: #566579;
+  --borde: #d7dfea;
+  --titulo: #14365c;
+  --acento: #1d5fbf;
+  --acento-hover: #174c99;
+  --precio: #0f6b4f;
+  --error: #b3261e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0f1724;
+    --panel: #172234;
+    --texto: #e6edf7;
+    --suave: #a3b1c6;
+    --borde: #2c3a52;
+    --titulo: #a9cbff;
+    --acento: #2f6fd0;
+    --acento-hover: #275fb4;
+    --precio: #6fd3ad;
+    --error: #ff8a80;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 40rem;
+  margin: 1rem auto;
+  padding: 2rem 1.5rem;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-top: 6px solid var(--titulo);
+  border-radius: 8px;
+}
+
+h1 {
+  margin: 0;
+  color: var(--titulo);
+}
+
+main > p {
+  color: var(--suave);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1.1rem;
+  border: 2px solid var(--acento);
+  border-radius: 6px;
+  background: var(--acento);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover:enabled {
+  background: var(--acento-hover);
+  border-color: var(--acento-hover);
+}
+
+button.secundario {
+  background: transparent;
+  color: var(--texto);
+}
+
+button.secundario:hover:enabled {
+  color: #fff;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--titulo);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+#estado.error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.precio {
+  color: var(--precio);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.categoria {
+  grid-column: 1 / -1;
+  font-size: 0.9rem;
+  color: var(--suave);
+}
